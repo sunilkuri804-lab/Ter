@@ -2,15 +2,21 @@ name: Build Solana Smart Contract
 on: [workflow_dispatch]
 jobs:
   build:
-    runs-on: ubuntu-latest
-    container:
-      image: backpackapp/build:v0.29.0
+    runs-on: ubuntu-22.04
     steps:
       - uses: actions/checkout@v4
-      - name: Build Smart Contract
+      - name: Install Solana 1.18.26
+        run: |
+          sh -c "$(curl -sSfL https://anza.xyz)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+      - name: Build Contract
         run: |
           rm -f Cargo.lock
-          cargo build-sbf
+          cargo generate-lockfile
+          cargo update -p zeroize_derive --precise 1.4.2 || true
+          cargo update -p block-buffer --precise 0.10.4 || true
+          sed -i 's/version = 4/version = 3/g' Cargo.lock
+          cargo-build-sbf
           ls -lh target/deploy/
       - uses: actions/upload-artifact@v4
         with:
