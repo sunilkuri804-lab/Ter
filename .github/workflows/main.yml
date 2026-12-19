@@ -5,9 +5,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: metadaoproject/setup-solana@v1.0
-        with:
-          solana-cli-version: "1.17.17"
+      - name: Install Solana CLI
+        run: |
+          wget -q https://github.com
+          tar -xjf solana-release-x86_64-unknown-linux-gnu.tar.bz2
+          echo "$PWD/solana-release/bin" >> $GITHUB_PATH
       - name: Build Smart Contract
         run: |
           cargo build-sbf
