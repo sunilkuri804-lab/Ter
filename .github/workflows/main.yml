@@ -1,0 +1,19 @@
+name: Build Solana Smart Contract
+on: [workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install Solana CLI
+        run: |
+          sh -c "$(curl -sSfL https://anza.xyz)"
+          echo "$HOME/.local/share/solana/install/active_release/bin" >> $GITHUB_PATH
+      - name: Build Smart Contract
+        run: |
+          cargo build-sbf
+          ls -lh target/deploy/
+      - uses: actions/upload-artifact@v4
+        with:
+          name: territoryx-program
+          path: target/deploy/territoryx.so
