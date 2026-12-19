@@ -6,8 +6,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - name: Install Solana CLI
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
-          wget -q https://github.com
+          gh release download -R anza-xyz/agave -p "solana-release-x86_64-unknown-linux-gnu.tar.bz2"
           tar -xjf solana-release-x86_64-unknown-linux-gnu.tar.bz2
           echo "$PWD/solana-release/bin" >> $GITHUB_PATH
       - name: Build Smart Contract
