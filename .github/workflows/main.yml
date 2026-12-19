@@ -5,18 +5,16 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - name: Install Solana CLI v1.18.26
+      - name: Install Solana CLI v2.1.21
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          gh release download v1.18.26 -R anza-xyz/agave -p "solana-release-x86_64-unknown-linux-gnu.tar.bz2"
+          gh release download v2.1.21 -R anza-xyz/agave -p "solana-release-x86_64-unknown-linux-gnu.tar.bz2"
           tar -xjf solana-release-x86_64-unknown-linux-gnu.tar.bz2
           echo "$PWD/solana-release/bin" >> $GITHUB_PATH
       - name: Build Smart Contract
         run: |
           rm -f Cargo.lock
-          cargo-build-sbf || true
-          sed -i 's/version = 4/version = 3/g' Cargo.lock
           cargo-build-sbf
           ls -lh target/deploy/
       - uses: actions/upload-artifact@v4
