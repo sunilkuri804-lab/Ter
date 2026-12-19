@@ -8,3 +8,5 @@ crate-type = ["cdylib", "lib"]
 
 [dependencies]
 solana-program = "=2.1.21"
+block-buffer = "=0.10.4"
+zeroize = "=1.7.0"
