@@ -14,7 +14,9 @@ jobs:
           echo "$PWD/solana-release/bin" >> $GITHUB_PATH
       - name: Build Smart Contract
         run: |
-          solana --version
+          rm -f Cargo.lock
+          cargo-build-sbf || true
+          sed -i 's/version = 4/version = 3/g' Cargo.lock
           cargo-build-sbf
           ls -lh target/deploy/
       - uses: actions/upload-artifact@v4
